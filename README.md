@@ -49,10 +49,10 @@ analysis step after `build_edges.py` reproduces without the raw archive.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # or use conda
-pip install pandas numpy networkx matplotlib
+pip install pandas numpy scipy networkx scikit-learn matplotlib
 ```
 
-Tested with Python 3.11 and networkx 3.6.
+Tested with Python 3.12 and networkx 3.7.
 
 ---
 
@@ -127,6 +127,61 @@ degree-preserving null. Writes `unweighted_null_table.csv` and `unweighted_null.
 
 ---
 
+### 4. Bipartite null for the AT graphs
+
+```bash
+python bipartite_null.py out/ 500
+```
+
+**Runtime: ~35 min**, almost entirely Cuba.
+
+Do campaign accounts share the same outside targets more than chance? Pairwise Jaccard overlap
+between agents' target sets is summarised (mean, share of pairs with any common target, 95th
+percentile, modularity of Louvain groups on the overlap-weighted agent graph) and compared with 500
+random bipartite graphs that keep **both** degree sequences: every agent contacts the same number of
+targets and every target is contacted by the same number of agents. Sampling uses the Curveball
+algorithm (Strona et al. 2014) with a burn-in of 20 trades per agent and 5 trades per agent between
+draws; both degree sequences are asserted unchanged on every run. Writes `bipartite_null_table.csv` and
+`bipartite_null.png`. Shared helpers live in `at_common.py`.
+
+### 5. Target overlap and its agreement with the AA communities
+
+```bash
+python at_jaccard.py out/
+```
+
+**Runtime: seconds.**
+
+Pairwise Jaccard overlap for every pair of agents, Louvain groups on the overlap-weighted agent
+graph, and a comparison of those groups with the AA Louvain communities on agents present in both
+graphs (adjusted mutual information and adjusted Rand index, with a 2,000-shuffle permutation p).
+Writes `at_jaccard_table.csv`, `at_overlap_groups_<campaign>.csv` and `at_jaccard.png`.
+
+### 6. Hub and bridge roles
+
+```bash
+python hubs_bridges.py out/
+```
+
+**Runtime: seconds.**
+
+Guimerà–Amaral roles on each AA graph: within-community degree z and participation coefficient P
+(unweighted; weighted variants written alongside), seven role classes, and Spearman correlations
+between internal position (degree, z, P) and outward reach (distinct outside targets in the AT
+graph). Recomputes the Louvain partition with the shared seed and checks it against
+`communities_<campaign>.csv`. Writes `roles_<campaign>.csv`, `roles_table.csv` and `roles.png`.
+
+### 7. Seed stability
+
+```bash
+python stability.py out/ 30
+```
+
+**Runtime: ~90 s.** Louvain across 30 seeds on each AA graph and each overlap graph: spread of Q,
+range of community counts, pairwise ARI between partitions. Writes `stability_table.csv`.
+
+---
+
 ## Results
 
 Modularity against three nulls, 500 permutations each. `ns` = not significant.
@@ -139,6 +194,33 @@ Modularity against three nulls, 500 permutations each. `ns` = not significant.
 
 Each null answers a different question: whether the graph as a whole is more clustered than chance,
 whether the signal lies in *how much* pairs interact, and whether it lies in *who* connects to whom.
+
+Target overlap against the bipartite null, 500 draws, both degree sequences fixed.
+
+<!-- BIPARTITE_TABLE -->
+
+Target overlap and the AA communities (`at_jaccard_table.csv`):
+
+| | armenia | ghana | cuba |
+|---|---|---|---|
+| mean pairwise Jaccard | 0.022 | 0.010 | 0.085 |
+| share of agent pairs with a common target | 0.34 | 0.53 | 0.87 |
+| overlap groups / Q | 5 / 0.370 | 6 / 0.400 | 4 / 0.133 |
+| ARI, AA communities vs overlap groups (perm. p) | 0.15 (0.04) | 0.20 (< 0.001) | 0.004 (0.10) |
+
+Hub and bridge roles (`roles_table.csv`):
+
+| | armenia | ghana | cuba |
+|---|---|---|---|
+| accounts / communities | 22 / 3 | 54 / 8 | 442 / 9 |
+| hubs (z ≥ 2.5) | 0 | 1 | 0 |
+| accounts with P = 0 (all links inside own community) | 36% | 46% | 3% |
+| accounts with P ≥ 0.62 (connector or kinless) | 0% | 24% | 86% |
+| Spearman ρ, AA degree vs outside targets reached | −0.17 `ns` | +0.79 | +0.84 |
+
+In Ghana and Cuba the accounts with the most internal links also reach the most outsiders. In
+Armenia they are different accounts: the three biggest reachers (294, 89 and 46 targets) each have
+two internal links and P = 0.
 
 ### Reading the numbers
 
@@ -169,6 +251,12 @@ because the null is regenerated under the same seed stream.
 ├── communities.py          # Louvain + full null
 ├── diagnose.py             # two-sided p + weights-only null
 ├── unweighted_null.py      # topology-only null
+├── at_common.py            # AT loading, Jaccard, Curveball sampler
+├── bipartite_null.py       # bipartite (both-degree-preserving) null for the AT graphs
+├── at_jaccard.py           # target overlap, overlap groups, agreement with AA communities
+├── hubs_bridges.py         # Guimerà–Amaral roles + internal position vs outward reach
+├── stability.py            # Louvain across seeds
+├── report/                 # final_report.tex, generated tables/, compiled PDF
 ├── dataset/                # raw CSVs (gitignored, not distributed)
 ├── out/                    # edge lists, result tables, figures
 └── README.md
@@ -176,13 +264,14 @@ because the null is regenerated under the same seed stream.
 
 ---
 
-## Planned
+## Future work
 
-- Hub and bridge roles: within-module degree z-score and participation coefficient.
-- Agent–target overlap: pairwise Jaccard between agents' target sets.
 - Degree-corrected stochastic block model as an alternative to Louvain, which has a known
-  resolution limit on small graphs.
-- A bipartite null for the AT graphs, preserving both degree sequences.
+  resolution limit on small graphs. Dropped from the final report: a second community method would
+  have added a second set of partitions to reconcile rather than a new finding.
+- Synthetic campaigns sampled from a fitted model, to test how the statistics scale with size.
+  Dropped: three real campaigns are not enough to calibrate such a model.
+- A matched organic baseline, so that "different from random" can become "different from normal".
 
 ---
 
