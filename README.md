@@ -197,7 +197,14 @@ whether the signal lies in *how much* pairs interact, and whether it lies in *wh
 
 Target overlap against the bipartite null, 500 draws, both degree sequences fixed.
 
-<!-- BIPARTITE_TABLE -->
+| | armenia | ghana | cuba |
+|---|---|---|---|
+| mean pairwise Jaccard, obs / null | 0.022 / 0.013, z = +8.0 | 0.010 / 0.006, z = +24.6 | 0.085 / 0.080, z = +38.7 |
+| share of pairs with a common target | 0.345 / 0.353, z = -0.4 `ns` | 0.530 / 0.499, z = +1.9 `ns` | 0.873 / 0.951, z = -16.2 |
+| 95th percentile Jaccard | 0.104 / 0.062, z = +7.2 | 0.032 / 0.023, z = +14.9 | 0.236 / 0.180, z = +243.1 |
+| Q of overlap groups | 0.370 / 0.245, z = +3.2 | 0.400 / 0.119, z = +16.3 | 0.133 / 0.124, z = +13.0 |
+
+Cuba's z-scores are large because the null barely varies at that size; the observed–null gaps are small. What changes in Cuba is the shape: the typical pair shares less than chance, the top pairs share more.
 
 Target overlap and the AA communities (`at_jaccard_table.csv`):
 
@@ -256,7 +263,7 @@ because the null is regenerated under the same seed stream.
 ├── at_jaccard.py           # target overlap, overlap groups, agreement with AA communities
 ├── hubs_bridges.py         # Guimerà–Amaral roles + internal position vs outward reach
 ├── stability.py            # Louvain across seeds
-├── report/                 # final_report.tex, generated tables/, compiled PDF
+├── report/                 # final_report.tex, compiled PDF, earlier reports
 ├── dataset/                # raw CSVs (gitignored, not distributed)
 ├── out/                    # edge lists, result tables, figures
 └── README.md
