@@ -1,4 +1,4 @@
-# Cross-Campaign Structure in State-Linked Influence Operations
+# Cross-Campaign Coordination Structure in State-Sponsored Information Operations
 
 Network analysis of three state-linked information operations from the (now discontinued)
 X/Twitter Information Operations archive. We build two graphs per campaign and compare their
@@ -222,7 +222,7 @@ Hub and bridge roles (`roles_table.csv`):
 | accounts / communities | 22 / 3 | 54 / 8 | 442 / 9 |
 | hubs (z ≥ 2.5) | 0 | 1 | 0 |
 | accounts with P = 0 (all links inside own community) | 36% | 46% | 3% |
-| accounts with P ≥ 0.62 (connector or kinless) | 0% | 24% | 86% |
+| accounts with P ≥ 0.62 (connector or kinless) | 0% | 25% | 86% |
 | Spearman ρ, AA degree vs outside targets reached | −0.17 `ns` | +0.79 | +0.84 |
 
 In Ghana and Cuba the accounts with the most internal links also reach the most outsiders. In
