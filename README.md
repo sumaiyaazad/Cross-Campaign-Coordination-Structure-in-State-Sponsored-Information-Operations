@@ -9,6 +9,16 @@ Sumaiya Azad (u1494915), Tasnim Rahman (u1529473).
 
 ---
 
+## Deliverables
+
+- **Final report:** [`report/Final_Report.pdf`](report/Final_Report.pdf)
+- **Poster:** [`poster/poster.pdf`](poster/poster.pdf) (36 x 24 in; editable source in [`poster/poster.pptx`](poster/poster.pptx))
+- Earlier reports: [`report/Data_Collection.pdf`](report/Data_Collection.pdf), [`report/Intermediate_Report.pdf`](report/Intermediate_Report.pdf)
+
+[![Poster preview](poster/poster.png)](poster/poster.pdf)
+
+---
+
 ## The two graphs
 
 | | edges | type | measures |
@@ -263,7 +273,8 @@ because the null is regenerated under the same seed stream.
 ├── at_jaccard.py           # target overlap, overlap groups, agreement with AA communities
 ├── hubs_bridges.py         # Guimerà–Amaral roles + internal position vs outward reach
 ├── stability.py            # Louvain across seeds
-├── report/                 # final_report.tex, compiled PDF, earlier reports
+├── report/                 # Final_Report.pdf, Data_Collection.pdf, Intermediate_Report.pdf
+├── poster/                 # poster.pdf, poster.pptx, poster.png (preview)
 ├── dataset/                # raw CSVs (gitignored, not distributed)
 ├── out/                    # edge lists, result tables, figures
 └── README.md
